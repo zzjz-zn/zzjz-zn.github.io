@@ -1,5 +1,5 @@
 {
-  "next_id": 17,
+  "next_id": 18,
   "items": [
     {
       "id": 1,
@@ -112,7 +112,15 @@
       "status": "todo",
       "created": "2026-12-16",
       "done_at": null
+    },
+    {
+      "id": 17,
+      "text": "服务小结待办标签功能需求项下发",
+      "note": "",
+      "status": "todo",
+      "created": "2026-12-16",
+      "done_at": null
     }
   ],
-  "__sha": "a7b6eeada66fb6a46747ec2f9e7d6887ca9a2e31"
+  "__sha": "1dd009251e669035e9d6b0bb92e3f6a372a66b33"
 }
