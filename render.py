@@ -4,6 +4,7 @@
 import calendar
 import html
 import json
+import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -140,7 +141,7 @@ def render(tab="todo", refresh_seconds=600, page=0, owner="", repo="", static=Fa
             store.SCHEDULE[1][0],
             store.SCHEDULE[1][1],
         ),
-        "{{PAGE}}": "%02d / %02d" % (today.month, today.day),
+        "{{PAGE}}": "&nbsp;" if static else "%02d / %02d" % (today.month, today.day),
         "{{MONTH}}": "%d年%d月" % (today.year, today.month),
         "{{DAY}}": "%d" % today.day,
         "{{WEEK}}": "周%s" % WEEK[today.weekday()],
@@ -164,6 +165,9 @@ def render(tab="todo", refresh_seconds=600, page=0, owner="", repo="", static=Fa
     out = (Path(__file__).resolve().parent / "template.html").read_text(encoding="utf-8")
     for k, v in tokens.items():
         out = out.replace(k, v)
+    if static:
+        # 贴图模式：日期不烙进 PNG，留给设备按服务器时间写
+        out = re.sub(r'(<div class="day" id="dayline">).*?(</div>)', r'\1<b>&nbsp;</b>\2', out, count=1)
     return out
 
 
