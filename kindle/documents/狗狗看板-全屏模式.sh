@@ -126,6 +126,7 @@ stamp() {
     WEEKS="周日 周一 周二 周三 周四 周五 周六"
     week=$(echo $WEEKS | cut -d' ' -f$((wd + 1)))
     date_text="2026年${mon}月 · ${day} ${week}"
+    date_short=$(printf "%02d / %02d" "$mon" "$day")
     "$FBINK" -q -t "regular=$CLOCK_FONT,px=150,top=86,left=560" "$now" 2>/dev/null
     # 状态行：自动探测设备上的中文字体，有就用 fbink 盖掉构建时烙的那行（白底覆盖）
     cjk=""
@@ -139,6 +140,7 @@ stamp() {
     log "cjk=$cjk"
     [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=22,top=236,left=576" "$(status_text "$now" "$wd")" 2>/dev/null
     [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=24,top=278,left=576" "$date_text" 2>/dev/null
+    [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=20,top=10,left=946" "$date_short" 2>/dev/null
     return 0
 }
 
