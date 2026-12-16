@@ -73,7 +73,7 @@
 <body>
 <div class="wrap">
 
-  <div class="kicker"><span class="l">KINDLE / 狗狗打工屋</span><span class="r">{{PAGE}}</span></div>
+  <div class="kicker"><span class="l">KINDLE / 狗狗打工屋</span><span class="r" id="pageday">{{PAGE}}</span></div>
   <div class="rule"></div>
 
   <div class="hero">
@@ -124,6 +124,8 @@
     var el = document.getElementById("dayline");
     if (!el) return;
     el.innerHTML = (d.getUTCMonth() + 1) + "月 · <b>" + d.getUTCDate() + "</b> " + WEEKCN[d.getUTCDay()];
+    var p = document.getElementById("pageday");
+    if (p) p.textContent = ("0" + (d.getUTCMonth() + 1)).slice(-2) + " / " + ("0" + d.getUTCDate()).slice(-2);
   }
 
   function wearFor(t, cond) {
