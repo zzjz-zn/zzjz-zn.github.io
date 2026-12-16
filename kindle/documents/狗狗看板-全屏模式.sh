@@ -55,12 +55,24 @@ server_time() {
             local = epoch + 8*3600;
             sec = local % 86400;
             wd = (days + 4) % 7;
-            printf "%02d:%02d %d", int(sec/3600), int((sec%3600)/60), wd;
+            # 月/日
+            z = days + 719468;
+            era = int(z / 146097);
+            doe = z - era * 146097;
+            yoe = int((doe - int(doe/1460) + int(doe/36524) - int(doe/146096)) / 365);
+            yy = yoe + era * 400;
+            doy = doe - (365*yoe + int(yoe/4) - int(yoe/100));
+            mp = int((5*doy + 2)/153);
+            dd = doy - int((153*mp + 2)/5) + 1;
+            mm2 = mp + (mp < 10 ? 3 : -9);
+            yy += (mm2 <= 2);
+            months = mm2; days2 = dd;
+            printf "%02d:%02d %d %d %d", int(sec/3600), int((sec%3600)/60), wd, months, days2;
         }'
     else
         # 取不到服务器时间就退回设备时间
         d=$(date +%u)
-        printf "%s %d" "$(date +%H:%M)" $((d % 7))
+        printf "%s %d %d %d" "$(date +%H:%M)" $((d % 7)) $((10#$(date +%m))) $((10#$(date +%d)))
     fi
 }
 
@@ -106,7 +118,11 @@ paint() {
 stamp() {
     [ -x "$FBINK" ] || return 0
     info=$(server_time)
-    now=${info% *}; wd=${info#* }
+    set -- $info
+    now=$1; wd=$2; mon=$3; day=$4
+    WEEKS="周日 周一 周二 周三 周四 周五 周六"
+    week=$(echo $WEEKS | cut -d' ' -f$((wd + 1)))
+    date_text="2026年${mon}月 · ${day} ${week}"
     "$FBINK" -q -t "regular=$CLOCK_FONT,px=150,top=86,left=560" "$now" 2>/dev/null
     # 状态行：自动探测设备上的中文字体，有就用 fbink 盖掉构建时烙的那行（白底覆盖）
     cjk=""
@@ -119,6 +135,7 @@ stamp() {
     fi
     log "cjk=$cjk"
     [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=22,top=236,left=576" "$(status_text "$now" "$wd")" 2>/dev/null
+    [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=26,top=292,left=574" "$date_text" 2>/dev/null
     return 0
 }
 
