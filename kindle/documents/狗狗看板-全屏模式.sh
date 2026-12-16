@@ -36,6 +36,7 @@ kill_all() {
 # 从服务器 Date 头算北京时间，输出 "HH:MM 周几(0=周日)"
 server_time() {
     hdr=$(curl -sI --max-time 8 "$SERVER/" 2>/dev/null | grep -i "^date:" | head -1 | sed 's/^[Dd]ate:[ ]*//' | tr -d '\r')
+    log "hdr=[$hdr]"
     if [ -n "$hdr" ]; then
         echo "$hdr" | awk '
         function civil(y, m, d,   era, yoe, doy, doe) {
@@ -71,8 +72,8 @@ server_time() {
         }'
     else
         # 取不到服务器时间就退回设备时间
-        d=$(date +%u)
-        printf "%s %d %d %d" "$(date +%H:%M)" $((d % 7)) $((10#$(date +%m))) $((10#$(date +%d)))
+        mm=$(date +%m); dd=$(date +%d); mm=${mm#0}; dd=${dd#0}
+        printf "%s %d %d %d" "$(date +%H:%M)" $(( $(date +%u) % 7 )) "$mm" "$dd"
     fi
 }
 
@@ -87,7 +88,8 @@ gap() {
 
 status_text() {
     hh=${1%%:*}; mi=${1##*:}; wd=$2
-    m=$((10#$hh * 60 + 10#$mi))
+    hh=${hh#0}; mi=${mi#0}; [ -z "$hh" ] && hh=0; [ -z "$mi" ] && mi=0
+    m=$((hh * 60 + mi))
     if [ "$wd" -eq 0 ] || [ "$wd" -eq 6 ]; then echo "周末 · 不用上班"; return; fi
     if [ "$m" -lt 510 ]; then echo "距上班 $(gap $((510 - m)))"
     elif [ "$m" -lt 690 ]; then echo "上午 · 距下班 $(gap $((690 - m)))"
@@ -120,6 +122,7 @@ stamp() {
     info=$(server_time)
     set -- $info
     now=$1; wd=$2; mon=$3; day=$4
+    log "time: $info"
     WEEKS="周日 周一 周二 周三 周四 周五 周六"
     week=$(echo $WEEKS | cut -d' ' -f$((wd + 1)))
     date_text="2026年${mon}月 · ${day} ${week}"
@@ -135,7 +138,7 @@ stamp() {
     fi
     log "cjk=$cjk"
     [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=22,top=236,left=576" "$(status_text "$now" "$wd")" 2>/dev/null
-    [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=26,top=292,left=574" "$date_text" 2>/dev/null
+    [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=24,top=278,left=576" "$date_text" 2>/dev/null
     return 0
 }
 
