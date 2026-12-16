@@ -1,5 +1,5 @@
 {
-  "next_id": 18,
+  "next_id": 19,
   "items": [
     {
       "id": 1,
@@ -120,7 +120,15 @@
       "status": "todo",
       "created": "2026-12-16",
       "done_at": null
+    },
+    {
+      "id": 18,
+      "text": "信用卡需求项下发",
+      "note": "",
+      "status": "todo",
+      "created": "2026-12-16",
+      "done_at": null
     }
   ],
-  "__sha": "1dd009251e669035e9d6b0bb92e3f6a372a66b33"
+  "__sha": "5c77c7a2db001e093401130dfa8d7ddb80d4c806"
 }
