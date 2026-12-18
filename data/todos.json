@@ -117,9 +117,9 @@
       "id": 17,
       "text": "服务小结待办标签功能需求项下发",
       "note": "",
-      "status": "todo",
+      "status": "done",
       "created": "2026-12-16",
-      "done_at": null
+      "done_at": "2026-12-18"
     },
     {
       "id": 18,
@@ -138,5 +138,5 @@
       "done_at": null
     }
   ],
-  "__sha": "1844fd2d5c9e7a6c3f6595b83d98522e424d7620"
+  "__sha": "a46aee270977a1e3fa0652f3c27aead205728870"
 }
